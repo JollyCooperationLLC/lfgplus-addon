@@ -110,6 +110,9 @@ are in the [FAQ](https://lfg.plus/faq).
 
 ## Development
 
+Every push to `main` that passes the specs is released: a GitHub release with the zip `tools/package.sh` makes, and
+from its tag a CurseForge file, packaged by CurseForge as `.pkgmeta` describes.
+
 LFG+ ships as two add-ons: **`LFGPlus`**, the code, and **`LFGPlus_Data_<Version>_<Region>`**, a load-on-demand
 data add-on built by lfg.plus every night. `LFGPlus_Data_Forever_US/` here is a development copy made from test
 characters: never edit it by hand.

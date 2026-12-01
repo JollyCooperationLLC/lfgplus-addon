@@ -1,6 +1,8 @@
 # Every push to main: run the specs in real Lua 5.1 with full line and branch coverage, then package the addon with a
-# timestamp version (UTC, year.month.day.hourminutesecond) and publish it as a GitHub release. Actions are pinned to a
-# full commit SHA, as the organisation requires; the comment names the release.
+# timestamp version (UTC, year.month.day.hourminutesecond) and publish it as a GitHub release. The release's tag is the
+# bare version, so CurseForge's packager, which builds its own zip from each tag (.pkgmeta), gives the game the same
+# version as the GitHub zip. Actions are pinned to a full commit SHA, as the organization requires; the comment names
+# the release.
 name: Release
 
 on:
@@ -46,7 +48,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           ZIP: ${{ steps.package.outputs.zip }}
         run: |
-          gh release create "v$VERSION" "$ZIP" \
+          gh release create "$VERSION" "$ZIP" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "LFG+ $VERSION" \

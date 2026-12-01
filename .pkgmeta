@@ -1,0 +1,16 @@
+# How CurseForge's packager builds the zip players install, from each release tag: one top-level LFGPlus folder, as
+# the game's AddOns folder expects. The repository is checked out as LFGPlus/, so the addon's own folder moves up to
+# take its place. The TOC's @project-version@ becomes the tag, which tools/package.sh also uses for the GitHub zip.
+package-as: LFGPlus
+
+move-folders:
+  LFGPlus/LFGPlus: LFGPlus
+
+# Files and folders starting with a dot, and this file, are left out on their own.
+ignore:
+  - LFGPlus_Data_Forever_US
+  - test
+  - tools
+  - busted.sh
+  - coverage.sh
+  - README.md
