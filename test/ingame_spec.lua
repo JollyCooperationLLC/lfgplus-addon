@@ -562,6 +562,17 @@ describe("in a WoW Forever client", function()
         assert.has_no.errors(function() events.onEvent(events, "SOME_NEW_EVENT") end)
     end)
 
+    it("leaves alone a system message the client hides during an encounter (Midnight secret values)", function()
+        boot({})
+        local SECRET = "No player named \"Hidden One\" is currently playing."
+        _G.issecretvalue = function(v) return v == SECRET end
+        world.fire("CHAT_MSG_SYSTEM", SECRET)
+        world.fire("CHAT_MSG_SYSTEM", "No player named \"Seen One\" is currently playing.")
+        _G.issecretvalue = nil
+        assert.is_false(logHas("Hidden One"))
+        assert.truthy(logHas("Seen One"))
+    end)
+
     it("skips quietly any event this client doesn't have", function()
         boot({ missingEvents = { CHALLENGE_MODE_COMPLETED = true } })
         assert.truthy(logHas("event CHALLENGE_MODE_COMPLETED isn't available on this client"))

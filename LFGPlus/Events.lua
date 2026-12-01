@@ -94,8 +94,10 @@ handlers.SCENARIO_COMPLETED = function() ns.CompleteRun("SCENARIO_COMPLETED") en
 handlers.CHALLENGE_MODE_COMPLETED = function() ns.CompleteRun("CHALLENGE_MODE_COMPLETED") end
 
 -- The client says so when a whisper target is offline or doesn't exist; useful when an ack never comes.
+-- During an encounter the client hands addons system messages as secret values (Midnight's restricted content):
+-- type() still says "string", but reading one is an error, so those are left alone.
 handlers.CHAT_MSG_SYSTEM = function(text)
-    if type(text) == "string" and (text:find("not currently playing", 1, true) or text:find("No player named", 1, true)) then
+    if type(text) == "string" and not (issecretvalue and issecretvalue(text)) and (text:find("not currently playing", 1, true) or text:find("No player named", 1, true)) then
         ns.Log.Info("comm", "system: %s", text)
     end
 end
