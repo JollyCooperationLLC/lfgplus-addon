@@ -20,16 +20,16 @@ ns.TAG_ICONS = {
     [8] = "Interface\\AddOns\\LFGPlus\\Media\\Tag-Leader",
 }
 
-local MIDDLE_DOT = "\194\183" -- U+00B7, UTF-8
-
---- The labels of the tags in a bit field, joined with " · ": "Skilled" today, several once an endorsement may carry
--- more. nil when it holds no known tag.
+--- The labels of the tags in a bit field, as words: "Skilled" today, "Fun, Helpful and Leader" once an endorsement
+-- may carry more. nil when it holds no known tag.
 function ns.TagText(bits)
     local labels = {}
     for _, bit in ipairs(TAG_ORDER) do
         if math.floor((tonumber(bits) or 0) / bit) % 2 == 1 then labels[#labels + 1] = ns.TAG_LABELS[bit] end
     end
-    return labels[1] and table.concat(labels, " " .. MIDDLE_DOT .. " ") or nil
+    if not labels[1] then return nil end
+    local last = table.remove(labels)
+    return labels[1] and (table.concat(labels, ", ") .. " and " .. last) or last
 end
 
 -- The thank-you whispered to someone you endorse, by tag. Friendly first; "[LFG.plus]" says where it came from.
@@ -50,11 +50,11 @@ function ns.Plural(count, noun)
     return ("%d %s%s"):format(count, noun, count == 1 and "" or "s")
 end
 
---- The tooltip line for someone you've endorsed: "You endorsed them · Skilled", identical for a quiet endorsement.
+--- The tooltip line for someone you've endorsed: "You endorsed them as Skilled", identical for a quiet endorsement.
 -- `alone` (no data line above it) adds the "LFG+ " prefix so the line still says where it comes from.
 function ns.FormatYouEndorsedLine(tags, alone)
     local label = ns.TagText(tags)
-    return (alone and "LFG+ " or "") .. "You endorsed them" .. (label and (" " .. MIDDLE_DOT .. " " .. label) or "")
+    return (alone and "LFG+ " or "") .. "You endorsed them" .. (label and (" as " .. label) or "")
 end
 
 -- The tooltip block for a player in the data: this header, then a row per tag. A player who isn't gets the grey line.

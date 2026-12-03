@@ -286,7 +286,7 @@ function ns.EndorsePopup() return popup end
 
 --- Marks the prompt row done when its endorsement finishes (called from Endorse.lua).
 function ns.OnEndorsementFinished(target, tags)
-    local done = GREEN .. "Endorsed \194\183 " .. ns.TagText(tags) .. "|r"
+    local done = GREEN .. "Endorsed as " .. ns.TagText(tags) .. "|r"
     if not prompt or not prompt:IsShown() then return end
     for _, row in ipairs(prompt.rows) do
         if row.identity and ns.SameCharacter(row.identity, target) then row.status:SetText(done) end
@@ -341,12 +341,11 @@ local function showNextToast()
     end))
 end
 
---- "Corvina Ashby endorsed you · Skilled · Blackrock Depths". Identical for real and quiet records.
+--- "Corvina Ashby endorsed you as Skilled in Blackrock Depths". Identical for real and quiet records.
 function ns.EndorsedToastText(rec)
-    local parts = { rec.endorser.name .. " endorsed you", ns.TagText(rec.tags) }
+    local label = ns.TagText(rec.tags)
     local place = placeName(rec.locationKind, rec.locationId)
-    if place then parts[#parts + 1] = place end
-    return table.concat(parts, " \194\183 ")
+    return rec.endorser.name .. " endorsed you" .. (label and (" as " .. label) or "") .. (place and (" in " .. place) or "")
 end
 
 function ns.ShowEndorsedToast(rec)

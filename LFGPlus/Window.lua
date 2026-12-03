@@ -114,8 +114,9 @@ function ns.RecordLines()
         if ns.IsWaiting(r, now) then
             local label = ns.TagText(r.tags) -- nil for a record saved before tags were a bit field
             local day = (date and r.at) and date("!%d %b", r.at) or ""
-            local who = (r.dir == "given" and "You endorsed " or "Endorsed by ") .. tostring(r.name or "?")
-            lines[#lines + 1] = ("%s  %s%s"):format(day, who, label and (" \194\183 " .. label) or "")
+            local name = tostring(r.name or "?")
+            local who = r.dir == "given" and ("You endorsed " .. name) or (name .. " endorsed you")
+            lines[#lines + 1] = ("%s  %s%s"):format(day, who, label and (" as " .. label) or "")
         end
     end
     return lines

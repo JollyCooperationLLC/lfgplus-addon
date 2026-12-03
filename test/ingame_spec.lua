@@ -312,7 +312,7 @@ describe("in a WoW Forever client", function()
         world.fire("CHAT_MSG_ADDON", "LFGPLUS", "R:" .. ns.ToBase64Url(bytes), "WHISPER", "Corvina Ashby")
         local toast = frame("LFGPlusToast")
         assert.truthy(toast.shown)
-        assert.truthy(toast.text.text:find("Corvina Ashby endorsed you \194\183 Skilled", 1, true))
+        assert.truthy(toast.text.text:find("Corvina Ashby endorsed you as Skilled", 1, true))
         assert.are.equal(1, #world.sounds)
         SlashCmdList.LFGPLUS("upload")
         local upload = frame("LFGPlusUploadFrame")
@@ -618,7 +618,7 @@ describe("in a WoW Forever client", function()
         SlashCmdList.LFGPLUSENDORSE("skilled quiet")
         assert.are.equal("Q:", world.sent[1].message:sub(1, 2))
         world.advance(16) -- no ack: finishes unproven
-        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby \194\183 Skilled.", 1, true))
+        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby as Skilled.", 1, true))
         world.units.target = nil
         SlashCmdList.LFGPLUSENDORSE("")
         assert.truthy(world.chat[#world.chat]:find("Target another player", 1, true))
@@ -640,7 +640,7 @@ describe("in a WoW Forever client", function()
         assert.are.same({ "THANK", "" }, world.emotes[1]) -- the emote itself still goes out
         assert.are.equal(1, requests())
         world.advance(16)
-        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby \194\183 Helpful.", 1, true))
+        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby as Helpful.", 1, true))
         assert.are.equal(4, ns.db.endorsed[ns.UnitIdentity("target").key].tags)
         DoEmote("THANK") -- already endorsed: nothing more
         DoEmote("THANK", "corvina")
@@ -659,7 +659,7 @@ describe("in a WoW Forever client", function()
         DoEmote("THANK", "sir rocky") -- the target by name
         assert.are.equal(2, requests())
         world.advance(16)
-        assert.truthy(world.chat[#world.chat]:find("You endorsed Sir Rocky \194\183 Helpful.", 1, true))
+        assert.truthy(world.chat[#world.chat]:find("You endorsed Sir Rocky as Helpful.", 1, true))
         -- Thanking yourself, or with the setting off, endorses nobody.
         world.units.party3 = { name = "Moss", realm = "Beard", guid = "Player-4395-00000042" }
         world.units.target = world.units.player
@@ -693,7 +693,7 @@ describe("in a WoW Forever client", function()
         } })
         C_ChatInfo.PerformEmote("THANK", "") -- what the chat command calls on newer clients
         world.advance(16)
-        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby \194\183 Helpful.", 1, true))
+        assert.truthy(world.chat[#world.chat]:find("You endorsed Corvina Ashby as Helpful.", 1, true))
         local requests = 0
         for _, m in ipairs(world.sent) do if m.message:sub(1, 2) == "Q:" then requests = requests + 1 end end
         assert.are.equal(1, requests)
@@ -725,7 +725,7 @@ describe("in a WoW Forever client", function()
         _G.GetRealZoneText = function() return "" end
         assert.is_nil(ns.PlaceName(1, 230))
         local plain = { endorser = { name = "Sir Rocky" }, tags = 1, locationKind = 0, locationId = 0 }
-        assert.are.equal("Sir Rocky endorsed you \194\183 Fun", ns.EndorsedToastText(plain))
+        assert.are.equal("Sir Rocky endorsed you as Fun", ns.EndorsedToastText(plain))
 
         ns.db.toastSound = false
         ns.ShowEndorsedToast(plain)
@@ -737,7 +737,7 @@ describe("in a WoW Forever client", function()
         _G.SOUNDKIT = nil -- a client without the sound kit table: no sound, and no error
         world.advance(5)
         assert.truthy(toast.shown)
-        assert.truthy(toast.text.text:find("Corvina Ashby endorsed you \194\183 Skilled \194\183 Map 1429", 1, true))
+        assert.truthy(toast.text.text:find("Corvina Ashby endorsed you as Skilled in Map 1429", 1, true))
         assert.are.equal(0, #world.sounds)
         world.advance(5)
         assert.is_false(toast.shown)

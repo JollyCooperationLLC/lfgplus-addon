@@ -109,14 +109,14 @@ describe("the addon in a fake client", function()
         ns.db.endorsed[ns.UnitIdentity("mouseover").key] = { at = 1, tags = 4 }
         ns.db.endorsed[ns.UnitIdentity("target").key] = { at = 1, tags = 1 }
         local known = world.hover("mouseover")
-        assert.are.same(with(nil, BRIGHT_MEND, "You endorsed them \194\183 Helpful"), world.texts(known))
+        assert.are.same(with(nil, BRIGHT_MEND, "You endorsed them as Helpful"), world.texts(known))
         assert.are.equal(1.0, known[7].g)
         local unknown = world.hover("target")
-        assert.are.same({ " ", "LFG+ No endorsements yet", "You endorsed them \194\183 Fun" }, world.texts(unknown))
+        assert.are.same({ " ", "LFG+ No endorsements yet", "You endorsed them as Fun" }, world.texts(unknown))
         local bare, bareNs = boot({ noDataAddOn = true, units = units })
         bareNs.db.endorsed[bareNs.UnitIdentity("target").key] = { at = 1, tags = 1 }
         local alone = bare.hover("target")
-        assert.are.same({ " ", "LFG+ You endorsed them \194\183 Fun" }, world.texts(alone))
+        assert.are.same({ " ", "LFG+ You endorsed them as Fun" }, world.texts(alone))
     end)
 
     it("ignores tooltips for things that aren't players", function()

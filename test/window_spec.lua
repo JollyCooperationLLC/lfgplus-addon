@@ -167,7 +167,7 @@ describe("the minimap button and the LFG+ window", function()
         ns.RefreshWindow()
         assert.is_true(page.upload:IsEnabled())
         assert.are.equal("2 endorsements waiting to upload, newest first.", page.summary:GetText())
-        assert.are.equal("09 Nov  You endorsed Sir Rocky\n08 Nov  Endorsed by Corvina Ashby \194\183 Skilled", page.list.value)
+        assert.are.equal("09 Nov  You endorsed Sir Rocky\n08 Nov  Corvina Ashby endorsed you as Skilled", page.list.value)
         world.click(page.upload)
         local upload
         for _, frame in ipairs(world.frames) do if frame.name == "LFGPlusUploadFrame" then upload = frame end end
@@ -197,7 +197,7 @@ describe("the minimap button and the LFG+ window", function()
         ns.RefreshWindow()
         assert.are.equal("1 endorsement waiting to upload, newest first.", page.summary:GetText())
         assert.is_true(page.upload:IsEnabled())
-        assert.are.equal("09 Nov  You endorsed Brightmend \194\183 Helpful", page.list.value)
+        assert.are.equal("09 Nov  You endorsed Brightmend as Helpful", page.list.value)
     end)
 
     it("hides the Log tab until debug mode is on, and leaves it when debug mode goes off", function()

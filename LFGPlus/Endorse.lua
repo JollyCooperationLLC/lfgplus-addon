@@ -205,7 +205,7 @@ local function finish(counter, ack)
     ns.Log.Info("endorse", "record %d for %s finished: %s, tags %d", counter, p.target.name,
         proven and "proven" or "unproven", p.tags)
     -- Identical for real and quiet, on purpose.
-    ns.Print(("You endorsed %s \194\183 %s."):format(p.target.name, ns.TagText(p.tags)))
+    ns.Print(("You endorsed %s as %s."):format(p.target.name, ns.TagText(p.tags)))
     if ns.OnEndorsementFinished then ns.OnEndorsementFinished(p.target, p.tags) end
 end
 
